@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Tracker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-green: #2e7d32;
+      --dark-green: #1b5e20;
+      --light-green: #4caf50;
+      --background-color: #f0f4f0;
+      --text-color: #212121;
+      --white: #ffffff;
+      --shadow-light: rgba(0, 0, 0, 0.1);
+      --shadow-dark: rgba(0, 0, 0, 0.2);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      height: 100vh;
+      background: var(--background-color);
+      color: var(--text-color);
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--primary-green);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+      position: absolute;
+      left: -350px;
+      top: 0;
+      bottom: 20px;
+      transition: left 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      z-index: 1000;
+      box-shadow: 4px 0 15px var(--shadow-dark);
+    }
+    .sidebar.active { left: 0; }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      font-size: 28px;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .logo img {
+      width: 45px;
+      border-radius: 50%;
+      margin-right: 12px;
+      box-shadow: 0 2px 6px var(--shadow-dark);
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .menu a {
+      display: flex;
+      align-items: center;
+      padding: 7px 10px;
+      text-decoration: none;
+      color: var(--white);
+      border-radius: 10px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px var(--shadow-dark);
+    }
+    .menu a:hover {
+      background: var(--dark-green);
+      transform: translateX(5px);
+      box-shadow: 0 4px 12px var(--shadow-dark);
+    }
+    .menu i { margin-right: 15px; font-size: 18px; }
+
+    /* Close button */
+    .close-btn {
+      align-self: flex-end;
+      font-size: 28px;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--white);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      transition: background 0.3s;
+    }
+    .close-btn:hover { background: rgba(0, 0, 0, 0.5); }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 30px;
+      margin-left: 0;
+      width: 100%;
+      transition: margin-left 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items :center;
+    }
+    .main.shift { margin-left: 280px; }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      margin-bottom: 40px;
+      background: var(--white);
+      padding: 10px 15px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px var(--shadow-light);
+    }
+    .menu-btn {
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--primary-green);
+      background: var(--white);
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      transition: all 0.3s;
+    }
+    .menu-btn:hover {
+      background: #f5f5f5;
+      transform: scale(1.05);
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 20px;
+      display: flex;
+      align-items: center;
+      background: #f0f0f0;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px var(--shadow-light);
+    }
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 12px 20px;
+      flex: 1;
+      font-size: 16px;
+      background: transparent;
+    }
+    .search-box input:focus {
+      background: var(--white);
+    }
+    .search-box i {
+      color: var(--primary-green);
+      padding: 0 20px;
+    }
+
+    .profile {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .profile:hover { transform: scale(1.05); }
+    .profile img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid var(--primary-green);
+      box-shadow: 0 2px 8px var(--shadow-dark);
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background: var(--white);
+      color: var(--text-color);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px var(--shadow-dark);
+      min-width: 180px;
+      overflow: hidden;
+      z-index: 999;
+      animation: fadeIn 0.3s ease-out;
+    }
+    .dropdown a {
+      display: block;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: var(--text-color);
+      font-size: 15px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .dropdown a:hover {
+      background: var(--primary-green);
+      color: var(--white);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 900;
+      backdrop-filter: blur(2px);
+      transition: opacity 0.3s ease;
+    }
+    .overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Centered Tagline & Sub-Tagline */
+    .center-tagline {
+      text-align: center;
+      margin-top: 80px;
+      color: var(--primary-green);
+    }
+    .center-tagline h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 8px var(--shadow-light);
+    }
+    .center-tagline p {
+      font-size: 1.8rem;
+      color: #616161;
+      font-weight: 500;
+    }
+
+    /* Media Queries for Responsiveness */
+    @media (max-width: 768px) {
+      .topbar {
+        flex-wrap: wrap;
+        padding: 10px;
+      }
+      .search-box {
+        order: 3;
+        width: 100%;
+        margin-top: 15px;
+      }
+      .profile {
+        margin-left: auto;
+      }
+      .sidebar {
+        width: 250px;
+        left: -260px;
+      }
+      .main.shift {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar" id="sidebar">
+    <div class="close-btn" onclick="closeSidebar()">&times;</div>
+    <div class="logo">
+      <img src="./photo/logo.png" alt="logo">
+      CropCare
+    </div>
+    <div class="menu">
+      <a href="home.html"><i class="fa fa-home"></i> Home</a>
+      <a href="dashboard.html"><i class="fa fa-chart-line"></i> Dashboard</a>
+      <a href="addcrops.html"><i class="fa fa-seedling"></i> Add Crops</a>
+      <a href="https://enam.gov.in/web/dashboard/trade-data"><i class="fa fa-exchange-alt"></i> Trade Details</a>
+      <a href="link.html"><i class="fa fa-link"></i> Related Links</a>
+      <a href="login.html"><i class="fa fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <div class="main" id="mainContent">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+      
+      <div class="search-box">
+        <input type="text" id="searchBox" placeholder="Search Seeds or Pesticides...">
+        <i class="fa fa-search"></i>
+      </div>
+
+      <div class="profile" onclick="toggleDropdown()">
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profile">
+        <div class="dropdown" id="dropdownMenu">
+          <a href="#">Edit Profile</a>
+          <a href="#">Settings</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="center-tagline">
+      <h1>Empowering Farmers Everywhere</h1>
+      <p>Track your crops, seeds & pesticides with ease</p>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      let sidebar = document.getElementById("sidebar");
+      let overlay = document.getElementById("overlay");
+      let main = document.getElementById("mainContent");
+      sidebar.classList.toggle("active");
+      overlay.classList.toggle("active");
+      main.classList.toggle("shift");
+    }
+
+    function closeSidebar() {
+      document.getElementById("sidebar").classList.remove("active");
+      document.getElementById("overlay").classList.remove("active");
+      document.getElementById("mainContent").classList.remove("shift");
+    }
+
+    function toggleDropdown() {
+      document.getElementById("dropdownMenu").style.display = document.getElementById("dropdownMenu").style.display === "block" ? "none" : "block";
+    }
+
+    // Close the dropdown if the user clicks outside of it
+    window.onclick = function(event) {
+      if (!event.target.matches('.profile img')) {
+        let dropdown = document.getElementById("dropdownMenu");
+        if (dropdown.style.display === "block") {
+          dropdown.style.display = "none";
+        }
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Crops</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eaf7ea;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .form-container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 850px;
+    }
+    h2 {
+      text-align: center;
+      color: #2f6d31;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      margin: 20px 0 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #2f6d31;
+      border-bottom: 2px solid #2f6d31;
+      padding-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    label {
+      font-weight: bold;
+      margin-bottom: 6px;
+      display: block;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    textarea { resize: vertical; }
+    .full-width { grid-column: span 2; }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2f6d31;
+      color: #fff;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #1d4d20; }
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 15px;
+      background: #256029;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: white;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <a href="home.html" class="back-btn"><i class="fa fa-arrow-left"></i> Back</a>
+    <h2><i class="fa fa-seedling"></i> Add Crop</h2>
+    <form onsubmit="return saveCrop(event)">
+      
+      <!-- Crop Info -->
+      <div class="section-title"><i class="fa fa-wheat-awn"></i> Crop Information</div>
+      <div class="form-grid">
+        <div>
+          <label for="name">Crop Name</label>
+          <input type="text" id="name" placeholder="Eg. Wheat (Gehu)" required>
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date" required>
+        </div>
+      </div>
+
+      <!-- Seed Info -->
+      <div class="section-title"><i class="fa fa-seedling"></i> Seed Information</div>
+      <div class="form-grid">
+        <div>
+          <label for="seed">Seed Type</label>
+          <select id="seed" required>
+            <option value="">-Select-</option>
+            <option>Certified Seeds</option>
+            <option>Hybrid Seeds</option>
+            <option>Research Seeds</option>
+            <option>Organic Seeds</option>
+            <option value="other">Other</option>
+          </select>
+          <input type="text" id="seedOther" class="hidden" placeholder="Enter Other Seed Type">
+        </div>
+        <div>
+          <label for="seedvariety">Seed Variety</label>
+          <select id="seedvariety">
+            <option value="">-Select-</option>
+            <option>HD 2967</option>
+            <option>IR-64 Hybrid</option>
+            <option>Pusa Ruby</option>
+            <option value="other">Other</option>
+          </select>
+          <input type="text" id="varietyOther" class="hidden" placeholder="Enter Other Variety">
+        </div>
+      </div>
+      
+      <!-- Fertilizer Info -->
+      <div class="section-title"><i class="fa fa-flask"></i> Fertilizer Information</div>
+      <div class="form-grid">
+        <div>
+          <label for="fertilizer">Fertilizer Type</label>
+          <select id="fertilizer">
+            <option>-Select-</option>
+            <option>Nitrogenous</option>
+            <option>Phosphatic</option>
+            <option>Potassic</option>
+            <option value="other">Other</option>
+          </select>
+          <input type="text" id="fertOther" class="hidden" placeholder="Enter Other Fertilizer">
+        </div>
+        <div>
+          <label for="grade">Grade</label>
+          <select id="grade">
+            <option>-Select-</option>
+            <option>Urea (46% N)</option>
+            <option>DAP (18:46:0)</option>
+            <option value="other">Other</option>
+          </select>
+          <input type="text" id="gradeOther" class="hidden" placeholder="Enter Other Grade">
+        </div>
+      </div>
+
+      <!-- Pesticide Info -->
+      <div class="section-title"><i class="fa fa-bug"></i> Pesticide Information</div>
+      <div class="form-grid">
+        <div>
+          <label for="pesticide">Pesticide Type</label>
+          <select id="pesticide">
+            <option>-Select-</option>
+            <option>Insecticide</option>
+            <option>Fungicide</option>
+            <option>Herbicide</option>
+            <option value="other">Other</option>
+          </select>
+          <input type="text" id="pestOther" class="hidden" placeholder="Enter Other Pesticide Type">
+        </div>
+        <div>
+          <label for="prname">Product Name</label>
+          <input type="text" id="prname" placeholder="Enter Product Name">
+        </div>
+      </div>
+
+      <!-- Method -->
+      <div class="section-title"><i class="fa fa-tractor"></i> Method</div>
+      <div class="form-grid">
+        <div class="full-width">
+          <label for="method">Cultivation Method</label>
+          <input type="text" id="method" placeholder="Eg. Drip Irrigation, Broadcasting">
+        </div>
+      </div>
+
+      <!-- Disease Info -->
+      <div class="section-title"><i class="fa fa-stethoscope"></i> Disease Information</div>
+      <div class="form-grid full-width">
+        <label>Disease?</label>
+        <label><input type="radio" name="hasDisease" value="yes"> Yes</label>
+        <label><input type="radio" name="hasDisease" value="no" checked> No</label>
+      </div>
+      <div id="diseaseBlock" style="display:none;" class="form-grid">
+        <div>
+          <label for="diseaseName">Disease Name</label>
+          <input type="text" id="diseaseName" placeholder="Eg. Leaf Rust">
+        </div>
+        <div>
+          <label for="fromDate">From Date</label>
+          <input type="date" id="fromDate">
+        </div>
+        <div>
+          <label for="toDate">To Date</label>
+          <input type="date" id="toDate">
+        </div>
+        <div class="full-width">
+          <label for="description">Description</label>
+          <textarea id="description" rows="4"></textarea>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit"><i class="fa fa-save"></i> Save Crop</button>
+    </form>
+    <script src="js/addcrop.js"></script>
+  </div>
+
+<script>
+  // Disease toggle
+  const radios = document.getElementsByName("hasDisease");
+  const block = document.getElementById("diseaseBlock");
+  radios.forEach(r => r.addEventListener("change", () => {
+    block.style.display = (r.value === "yes") ? "grid" : "none";
+  }));
+
+  // Show/Hide Other Inputs
+  function toggleOther(selectId, inputId) {
+    const select = document.getElementById(selectId);
+    const input = document.getElementById(inputId);
+    select.addEventListener("change", () => {
+      input.classList.toggle("hidden", select.value !== "other");
+    });
+  }
+
+  toggleOther("seed", "seedOther");
+  toggleOther("seedvariety", "varietyOther");
+  toggleOther("fertilizer", "fertOther");
+  toggleOther("grade", "gradeOther");
+  toggleOther("pesticide", "pestOther");
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account - CropCare</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="overlay">
+     <div class="login-card">
+        <div class="logo">
+        <img src="./photo/logo.png" alt="cropcare logo" >CropCare
+        </div>
+      <h2>Create Account</h2>
+      <form action="home.html" method="post">
+        <div class="input-group">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="signupName" placeholder="Full Name" required>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-envelope"></i>
+          <input type="email" id="signupEmail" placeholder="Email" required>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="signupPassword" placeholder="Password" required>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="signupConfirm" placeholder="Confirm Password" required>
+        </div>
+        <button type="submit" class="btn"><i class="fa-solid fa-user-check"></i> Sign Up</button>
+      </form>
+      <p style="margin: 15px 0; color: #bbb;">or</p>
+      <button class="google-btn"> <img src="./photo/google.png"
+    alt="google" class="google-icon" >Continue with Google</button>
+      <p>Already have an account? <a href="login.html">Login</a></p>
+
+    </div>
+  </div>
+</body>
+</html>
